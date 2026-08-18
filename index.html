@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Submission Report — catch the ISNetworld rejection before you upload</title>
+<meta name="description" content="A line-by-line report on your written safety programs that flags what ISN's RAVS reviewers will reject — before you submit. $249, back in 48 hours, refunded if it finds fewer than three issues.">
+<meta property="og:title" content="Catch the rejection before you upload">
+<meta property="og:description" content="$249. 48 hours. Refunded if it finds fewer than three things ISN would have kicked back.">
+<meta property="og:type" content="website">
+
+<!-- TEMPORAL: sacar esta línea cuando el dominio real esté configurado y el checkout live.
+     Evita que Google indexe la URL de staging y te compita con el dominio bueno. -->
+<meta name="robots" content="noindex">
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     EDIT THESE THREE LINES AND NOTHING ELSE
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+  const PAYMENT_LINK = "https://buy.polar.sh/REPLACE_ME";
+  const CONTACT_EMAIL = "solucionesdorvia@gmail.com"; // ← cambiar a reports@tudominio.com apenas tengas el dominio
+  const YOUR_NAME     = "Valentín Doroszuk";
+</script>
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ink:#12161c; --ink-2:#3d4653; --ink-3:#6b7683;
+    --line:#e2e6ec; --bg:#ffffff; --bg-2:#f6f8fa;
+    --accent:#b4341f; --accent-dk:#8f2717;
+    --ok:#0f7a4a; --ok-bg:#eaf6f0;
+    --warn-bg:#fdf3f1;
+    --max:660px;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+  h1,h2,h3{line-height:1.22; letter-spacing:-.021em; margin:0}
+  h1{font-size:clamp(29px,5.6vw,42px); font-weight:760}
+  h2{font-size:clamp(21px,3.4vw,25px); font-weight:720; margin:0 0 14px}
+  h3{font-size:17px; font-weight:700; margin:0 0 5px}
+  p{margin:0 0 17px}
+  a{color:var(--accent)}
+  strong{font-weight:670}
+  code{
+    font:600 .875em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--bg-2); border:1px solid var(--line);
+    border-radius:4px; padding:1px 5px; white-space:nowrap;
+  }
+
+  /* ── header ── */
+  header{border-bottom:1px solid var(--line); padding:16px 0}
+  .brand{font-weight:730; letter-spacing:-.02em; font-size:16.5px}
+  .brand span{color:var(--accent)}
+
+  /* ── hero ── */
+  .hero{padding:56px 0 8px}
+  .kicker{
+    display:inline-block; font-size:12px; font-weight:720;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--accent);
+    background:var(--warn-bg); border:1px solid #f3d9d3;
+    border-radius:100px; padding:5px 12px; margin-bottom:20px;
+  }
+  .lede{font-size:19px; color:var(--ink-2); margin-top:20px}
+
+  /* ── offer box ── */
+  .offer{
+    border:1.5px solid var(--ink); border-radius:12px;
+    padding:26px 26px 22px; margin:34px 0 10px; background:var(--bg);
+  }
+  .price{display:flex; align-items:baseline; gap:11px; flex-wrap:wrap; margin-bottom:6px}
+  .price b{font-size:38px; font-weight:770; letter-spacing:-.03em}
+  .price em{font-style:normal; color:var(--ink-3); font-size:15px}
+  .terms{list-style:none; padding:0; margin:16px 0 22px; font-size:15.5px}
+  .terms li{padding-left:25px; position:relative; margin-bottom:8px; color:var(--ink-2)}
+  .terms li::before{
+    content:""; position:absolute; left:2px; top:.56em;
+    width:9px; height:9px; border-radius:50%; background:var(--ok);
+  }
+  .terms li strong{color:var(--ink)}
+
+  .btn{
+    display:block; width:100%; text-align:center; text-decoration:none;
+    background:var(--accent); color:#fff; font-size:17px; font-weight:700;
+    padding:16px 20px; border-radius:9px; letter-spacing:-.005em;
+    transition:background .13s ease;
+  }
+  .btn:hover{background:var(--accent-dk)}
+  .btn-note{text-align:center; font-size:13.5px; color:var(--ink-3); margin:11px 0 0}
+
+  /* ── sections ── */
+  section{padding:46px 0; border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+
+  /* ── rejection list ── */
+  ol.rej{list-style:none; counter-reset:r; padding:0; margin:26px 0 0}
+  ol.rej li{
+    counter-increment:r; position:relative;
+    padding:0 0 20px 46px; margin-bottom:20px; border-bottom:1px solid var(--line);
+  }
+  ol.rej li:last-child{border-bottom:0; padding-bottom:0; margin-bottom:0}
+  ol.rej li::before{
+    content:counter(r); position:absolute; left:0; top:-1px;
+    width:29px; height:29px; border-radius:50%;
+    background:var(--ink); color:#fff;
+    font-size:13.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  ol.rej p{margin:0; color:var(--ink-2); font-size:15.5px}
+  .eg{
+    margin-top:9px; padding:9px 13px; background:var(--bg-2);
+    border-left:2.5px solid var(--line); border-radius:0 5px 5px 0;
+    font-size:14.5px; color:var(--ink-2);
+  }
+  .eg b{color:var(--ink); font-weight:660}
+
+  /* ── two-column exchange ── */
+  .swap{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line);
+        border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:24px}
+  .swap>div{background:var(--bg); padding:22px}
+  .swap h3{font-size:12px; letter-spacing:.085em; text-transform:uppercase; color:var(--ink-3); margin-bottom:12px}
+  .swap ul{margin:0; padding-left:19px; font-size:15.5px; color:var(--ink-2)}
+  .swap li{margin-bottom:7px}
+  @media(max-width:560px){.swap{grid-template-columns:1fr}}
+
+  /* ── guarantee ── */
+  .guar{
+    background:var(--ok-bg); border:1px solid #c7e6d6;
+    border-radius:10px; padding:22px 24px; margin-top:8px;
+  }
+  .guar h3{color:var(--ok); font-size:15px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:8px}
+  .guar p{margin:0; font-size:16px; color:#14432f}
+
+  /* ── faq ── */
+  details{border-bottom:1px solid var(--line); padding:15px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{
+    cursor:pointer; font-weight:660; font-size:16px; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; color:var(--ink-3); font-weight:400; font-size:21px; line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:11px 0 2px; font-size:15.5px; color:var(--ink-2)}
+
+  /* ── closing cta ── */
+  .close-cta{text-align:center; padding:52px 0}
+  .close-cta h2{margin-bottom:8px}
+  .close-cta p{color:var(--ink-2); margin-bottom:24px}
+  .close-cta .btn{max-width:400px; margin:0 auto}
+
+  /* ── footer ── */
+  footer{border-top:1px solid var(--line); padding:30px 0 46px; font-size:13.5px; color:var(--ink-3)}
+  footer p{margin:0 0 11px}
+  footer a{color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><div class="brand">Prequal<span>Pass</span></div></div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="kicker">Pre-submission report</span>
+    <h1>Find out why they'll reject it <em style="font-style:normal;color:var(--accent)">before</em> you upload.</h1>
+    <p class="lede">
+      You submit a written program. Two weeks later it comes back rejected, and nobody
+      can tell you exactly what to change. Then you do it again.
+      <strong>Almost every one of those rejections is a checklist item, not a judgment call.</strong>
+      Send me your programs and I'll tell you which ones will fail and what to write instead.
+    </p>
+  </div>
+
+  <div class="offer">
+    <div class="price"><b>$249</b><em>USD · one report · no subscription</em></div>
+    <ul class="terms">
+      <li><strong>48-hour turnaround</strong> from the moment your files land</li>
+      <li>Every finding cited to the <strong>line in your document</strong>, with replacement text</li>
+      <li>Covers your written programs <strong>and</strong> the MSQ answers they contradict</li>
+      <li><strong>Full refund</strong> if it flags fewer than three issues</li>
+    </ul>
+    <a class="btn" data-cta href="#">Send my programs — $249</a>
+    <p class="btn-note">Secure checkout via Polar. Upload instructions the moment you pay.</p>
+  </div>
+
+  <section>
+    <h2>The five things that get programs rejected</h2>
+    <p style="color:var(--ink-2)">
+      These are not opinions about your safety culture. They're mechanical, and a reviewer
+      catches them in about ninety seconds. So can a checklist — run before you submit
+      instead of after.
+    </p>
+
+    <ol class="rej">
+      <li>
+        <h3>Non-assertive language</h3>
+        <p>Reviewers flag programs that say what a worker <em>should</em> do instead of what they <em>shall</em> do. It reads as optional, so it fails.</p>
+        <div class="eg"><b>Caught:</b> “Employees <b>should</b> inspect harnesses before use” → “Employees <b>shall</b> inspect harnesses before each use.”</div>
+      </li>
+      <li>
+        <h3>Missing regulatory citations</h3>
+        <p>A program that describes the right practice but never cites the standard it comes from gets sent back. Each section needs its <code>29 CFR</code> reference.</p>
+      </li>
+      <li>
+        <h3>A required element that isn't there</h3>
+        <p>The classics: a confined space program with no rescue plan, fall protection with no competent person designated by name, an excavation program with no soil classification procedure.</p>
+      </li>
+      <li>
+        <h3>Generic template language</h3>
+        <p>Reviewers check that the program describes <em>your</em> operations and names <em>your</em> people. A manual that could belong to any company reads as one that belongs to none.</p>
+      </li>
+      <li>
+        <h3>Your questionnaire contradicting your program</h3>
+        <p>This is the one that costs the most time, because the document itself looks fine. The MSQ says inspections are monthly; the written program says quarterly. Rejected — and the rejection notice points at neither.</p>
+        <div class="eg"><b>Nothing in your manual is wrong.</b> The two documents just disagree, and only one of them is open on the reviewer's screen.</div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What you send, what you get</h2>
+    <div class="swap">
+      <div>
+        <h3>You send</h3>
+        <ul>
+          <li>Your written safety programs (PDF or Word)</li>
+          <li>Your MSQ answers — export, screenshots, or a copy-paste is fine</li>
+          <li>The hiring clients you're connected to, if you know them</li>
+        </ul>
+      </div>
+      <div>
+        <h3>You get back</h3>
+        <ul>
+          <li>Every likely rejection, ranked by how certain it is</li>
+          <li>The exact line, and the sentence to replace it with</li>
+          <li>The citation to insert, per section</li>
+          <li>Every MSQ answer that fights your documents</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="guar">
+      <h3>The guarantee</h3>
+      <p>If the report flags fewer than three things that would have been rejected, I refund the full $249. You keep the report. I'd rather find out my checklist is wrong than keep your money.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+
+    <details>
+      <summary>What if I don't have an MSQ export?</summary>
+      <p>Screenshots work. So does copying the answers into an email. The point is comparing what you told them against what your documents say — the format doesn't matter.</p>
+    </details>
+
+    <details>
+      <summary>Do you rewrite the programs for me?</summary>
+      <p>No. You get the findings and the replacement text for each one, and you paste them in yourself. That's usually an hour of work. If you want the whole manual written from scratch, there are people who do that for a few hundred dollars and others who do it for free — this isn't that.</p>
+    </details>
+
+    <details>
+      <summary>Can you guarantee I'll pass?</summary>
+      <p>No, and be careful with anyone who does. A reviewer can ask for something I didn't anticipate, and I have no relationship with them. What I can do is make sure you don't fail on the five predictable things.</p>
+    </details>
+
+    <details>
+      <summary>Is this affiliated with ISN, Avetta or Veriforce?</summary>
+      <p>No. Completely independent, no relationship with any of them. Read the note at the bottom of this page.</p>
+    </details>
+
+    <details>
+      <summary>How do I send the files?</summary>
+      <p>You'll get an email with upload instructions right after payment. If you'd rather send them first and pay after, just email me — that's fine too.</p>
+    </details>
+
+    <details>
+      <summary>Who is doing the review?</summary>
+      <p>I am, by hand, one at a time. I'm building software to do this, and every report I write teaches me what the rules actually are in practice. That's the honest reason it's $249 instead of $2,000.</p>
+    </details>
+  </section>
+
+</main>
+
+<div class="close-cta wrap">
+  <h2>Stop finding out after you submit.</h2>
+  <p>48 hours. Refunded if it finds fewer than three issues.</p>
+  <a class="btn" data-cta href="#">Send my programs — $249</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <strong>Not affiliated with, endorsed by, or connected to ISN Software Corporation, Avetta LLC, or Veriforce LLC.</strong>
+      ISNetworld® and RAVS® are registered trademarks of ISN Software Corporation. Avetta® is a
+      registered trademark of Avetta LLC. Veriforce® is a registered trademark of Veriforce LLC.
+      Those names are used here only to describe the review processes this report is designed for.
+    </p>
+    <p>This report is a document review. It is not legal advice, not a safety audit, and not a certification of compliance with OSHA or any other standard.</p>
+    <p><span data-name></span> · <a data-email href="#"></a></p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("[data-cta]").forEach(function(a){ a.href = PAYMENT_LINK; });
+  document.querySelectorAll("[data-email]").forEach(function(a){
+    a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
+  });
+  document.querySelectorAll("[data-name]").forEach(function(s){ s.textContent = YOUR_NAME; });
+</script>
+
+</body>
+</html>

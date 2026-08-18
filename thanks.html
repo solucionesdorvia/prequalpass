@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send your files — PrequalPass</title>
+
+<!-- ══════════════════════════════════════════════════════════════
+     EDIT THIS LINE AND NOTHING ELSE
+     ══════════════════════════════════════════════════════════════ -->
+<script>const CONTACT_EMAIL = "solucionesdorvia@gmail.com";</script> <!-- ← cambiar a reports@tudominio.com apenas tengas el dominio -->
+<!-- ══════════════════════════════════════════════════════════════ -->
+
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{--ink:#12161c;--ink-2:#3d4653;--ink-3:#6b7683;--line:#e2e6ec;--bg-2:#f6f8fa;--ok:#0f7a4a;--accent:#b4341f}
+  body{margin:0;background:#fff;color:var(--ink);
+    font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:600px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .brand{font-weight:730;letter-spacing:-.02em;font-size:16.5px}
+  .brand span{color:var(--accent)}
+  h1{font-size:31px;font-weight:760;letter-spacing:-.022em;line-height:1.22;margin:0 0 14px}
+  h2{font-size:13px;font-weight:720;letter-spacing:.085em;text-transform:uppercase;color:var(--ink-3);margin:36px 0 13px}
+  p{margin:0 0 17px}
+  a{color:var(--accent)}
+  .tick{width:42px;height:42px;border-radius:50%;background:#eaf6f0;color:var(--ok);
+    display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;margin-bottom:22px}
+  main{padding:52px 0 20px}
+  .mail{display:block;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;
+    padding:19px 22px;text-decoration:none;margin-bottom:22px}
+  .mail small{display:block;font-size:12.5px;letter-spacing:.075em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+  .mail b{font-size:20px;color:var(--accent);letter-spacing:-.015em;word-break:break-all}
+  ol{padding-left:21px;margin:0 0 6px}
+  li{margin-bottom:11px;color:var(--ink-2)}
+  li b{color:var(--ink);font-weight:660}
+  .clock{border-left:2.5px solid var(--line);padding:2px 0 2px 17px;color:var(--ink-2);font-size:15.5px;margin:26px 0 0}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;font-size:13.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="brand">Prequal<span>Pass</span></div></div></header>
+
+<main class="wrap">
+  <div class="tick">✓</div>
+  <h1>Payment received. Now send me the files.</h1>
+  <p>Your 48 hours starts when they land in my inbox, not when you paid — so the sooner you send, the sooner you get the report back.</p>
+
+  <a class="mail" data-mail href="#">
+    <small>Email everything to</small>
+    <b data-email></b>
+  </a>
+
+  <h2>What to attach</h2>
+  <ol>
+    <li><b>Your written safety programs</b> — PDF or Word. Send all of them if you're not sure which ones matter; extra documents don't cost you anything.</li>
+    <li><b>Your MSQ answers</b> — an export, screenshots, or copy-pasted into the email body. Any format.</li>
+    <li><b>Your hiring clients</b>, if you know which ones you're connected to. Different clients ask for different things, and knowing yours makes the report sharper.</li>
+  </ol>
+
+  <div class="clock">
+    Files over 25&nbsp;MB won't survive email — send a Drive, Dropbox or WeTransfer link instead.
+    Missing something? Send what you have; I'll write back if I need more.
+  </div>
+
+  <h2>What happens next</h2>
+  <p>I confirm receipt the same day. Within 48 hours you get the report: every likely rejection, the exact line it's on, the sentence to replace it with, and the citation to insert.</p>
+  <p>If it comes back with fewer than three findings, reply to that email and I refund the full $249 — you keep the report either way.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    Not affiliated with, endorsed by, or connected to ISN Software Corporation, Avetta LLC, or Veriforce LLC.
+    ISNetworld® and RAVS® are registered trademarks of ISN Software Corporation.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("[data-mail]").forEach(function(a){ a.href="mailto:"+CONTACT_EMAIL; });
+  document.querySelectorAll("[data-email]").forEach(function(b){ b.textContent=CONTACT_EMAIL; });
+</script>
+
+</body>
+</html>
